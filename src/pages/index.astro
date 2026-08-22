@@ -1,0 +1,619 @@
+---
+const title = "Network Traffic Monitor — Live Speed in Your Menu Bar";
+const description = "Network Traffic Monitor is a lightweight macOS menu bar app that shows live download and upload speeds, a per-interface breakdown, and a compact history graph — no dock icon, no special permissions.";
+const url = "https://networktrafficmonitor.temitope.dev";
+---
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="keywords" content="mac menu bar app, network monitor mac, bandwidth monitor, network speed menu bar, macOS utility, wifi speed monitor" />
+    <meta name="author" content="Network Traffic Monitor" />
+    <link rel="canonical" href={url} />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={url} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:site_name" content="Network Traffic Monitor" />
+    <meta property="og:locale" content="en_US" />
+
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+
+    <meta name="theme-color" content="#f5f5f7" />
+    <meta name="robots" content="index, follow" />
+    <link rel="icon" type="image/png" href="/favicon-32.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta property="og:image" content={`${url}/og-icon.png`} />
+
+    <script type="application/ld+json">
+      {JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "Network Traffic Monitor",
+        "description": description,
+        "url": url,
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "macOS 14+",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "featureList": [
+          "Live download and upload speed in the menu bar",
+          "Per-interface breakdown (Wi-Fi, Ethernet, VPN)",
+          "Compact history graph",
+          "Numbers, graph, or both display styles",
+          "Bytes or bits display units",
+          "Launch at login",
+          "No dock icon, runs in the App Sandbox"
+        ]
+      })}
+    </script>
+
+    <style>
+      *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+      :root {
+        --bg: #ffffff;
+        --bg-alt: #f5f5f7;
+        --bg-dark: #1d1d1f;
+        --text: #1d1d1f;
+        --text-secondary: #6e6e73;
+        --hairline: rgba(0,0,0,0.08);
+        --hairline-dark: rgba(255,255,255,0.14);
+        --blue: #0071e3;
+        --down: #12a4c0;
+        --up: #ff9500;
+        --green: #30b350;
+        --purple: #af52de;
+        --radius-lg: 22px;
+        --radius-md: 16px;
+        --radius-sm: 10px;
+        --shadow-card: 0 1px 1px rgba(0,0,0,.03), 0 8px 24px rgba(0,0,0,.06);
+        --shadow-float: 0 20px 60px rgba(0,0,0,.18);
+        --font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif;
+        --mono: ui-monospace, "SF Mono", Menlo, monospace;
+        --max: 1100px;
+      }
+
+      html { background: var(--bg); -webkit-font-smoothing: antialiased; }
+      body {
+        font-family: var(--font);
+        background: var(--bg);
+        color: var(--text);
+        min-height: 100vh;
+      }
+
+      .container { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+
+      a { color: inherit; }
+
+      /* NAV */
+      nav {
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        background: rgba(255,255,255,0.8);
+        backdrop-filter: saturate(180%) blur(20px);
+        -webkit-backdrop-filter: saturate(180%) blur(20px);
+        border-bottom: 1px solid var(--hairline);
+      }
+      .nav-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        height: 48px;
+      }
+      .wordmark {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 13px;
+        font-weight: 600;
+        letter-spacing: -0.01em;
+        text-decoration: none;
+        color: var(--text);
+        white-space: nowrap;
+      }
+      .mark {
+        width: 22px;
+        height: 22px;
+        border-radius: 22%;
+        overflow: hidden;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+      .mark img { width: 100%; height: 100%; object-fit: cover; display: block; }
+      .nav-links { display: flex; align-items: center; gap: 20px; flex-shrink: 0; }
+      .nav-link {
+        font-size: 12px;
+        font-weight: 400;
+        color: var(--text);
+        text-decoration: none;
+      }
+      .nav-link:hover { color: var(--text-secondary); }
+      .nav-cta {
+        font-size: 12px;
+        font-weight: 500;
+        color: #fff;
+        background: var(--text);
+        padding: 6px 14px;
+        border-radius: 980px;
+        text-decoration: none;
+      }
+      .nav-cta:hover { background: #000; }
+
+      /* HERO */
+      .hero {
+        padding: 88px 0 8px;
+        text-align: center;
+      }
+      .hero-kicker {
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--down);
+        margin-bottom: 12px;
+      }
+      .hero-title {
+        font-size: clamp(38px, 6vw, 64px);
+        font-weight: 700;
+        line-height: 1.07;
+        letter-spacing: -0.02em;
+        color: var(--text);
+        max-width: 780px;
+        margin: 0 auto 18px;
+      }
+      .hero-desc {
+        font-size: clamp(17px, 2vw, 21px);
+        line-height: 1.5;
+        color: var(--text-secondary);
+        max-width: 560px;
+        margin: 0 auto 32px;
+      }
+      .hero-cta-row {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 28px;
+        flex-wrap: wrap;
+        margin-bottom: 64px;
+      }
+      .btn-primary {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: var(--blue);
+        color: #fff;
+        font-size: 16px;
+        font-weight: 500;
+        text-decoration: none;
+        padding: 12px 24px;
+        border-radius: 980px;
+        transition: background 0.15s;
+      }
+      .btn-primary:hover { background: #0077ed; }
+      .link-arrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        font-size: 17px;
+        font-weight: 400;
+        color: var(--blue);
+        text-decoration: none;
+      }
+      .link-arrow:hover { text-decoration: underline; }
+
+      /* MAC MOCKUP */
+      .mock-wrap {
+        max-width: 760px;
+        margin: 0 auto 0;
+        padding: 0 24px 100px;
+      }
+      .mock-frame {
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: var(--shadow-float);
+        background: linear-gradient(160deg, #6dd5f0 0%, #7c8ff0 45%, #b06ae0 100%);
+      }
+      .mock-menubar {
+        height: 30px;
+        background: rgba(246,246,248,0.75);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 12px;
+        border-bottom: 1px solid rgba(0,0,0,0.06);
+        font-size: 12px;
+        color: rgba(0,0,0,0.7);
+      }
+      .mock-menubar-left { display: flex; align-items: center; gap: 14px; opacity: 0.45; font-weight: 500; }
+      .mock-menubar-right { display: flex; align-items: center; gap: 12px; }
+      .mock-icon-glyph { opacity: 0.55; display: flex; align-items: center; }
+      .mock-icon-glyph svg { width: 15px; height: 15px; }
+      .mock-netpulse-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        background: rgba(0,0,0,0.08);
+        border-radius: 6px;
+        padding: 3px 8px 3px 6px;
+        font-family: var(--mono);
+        font-size: 11px;
+        font-weight: 600;
+        color: var(--text);
+      }
+      .mock-netpulse-pill .mark { width: 15px; height: 15px; border-radius: 22%; }
+      .mock-rate.down { color: var(--down); }
+      .mock-rate.up { color: var(--up); }
+
+      .mock-body {
+        padding: 44px 28px 56px;
+        display: flex;
+        justify-content: flex-end;
+      }
+      .popover {
+        width: min(320px, 100%);
+        background: rgba(255,255,255,0.92);
+        backdrop-filter: blur(24px);
+        -webkit-backdrop-filter: blur(24px);
+        border-radius: 16px;
+        box-shadow: 0 24px 48px rgba(0,0,0,0.28);
+        padding: 18px;
+        position: relative;
+      }
+      .popover::before {
+        content: '';
+        position: absolute;
+        top: -7px;
+        right: 34px;
+        width: 14px;
+        height: 14px;
+        background: rgba(255,255,255,0.92);
+        transform: rotate(45deg);
+        border-radius: 3px;
+      }
+      .popover-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin-bottom: 16px;
+      }
+      .popover-title { font-size: 12.5px; font-weight: 600; }
+      .segmented {
+        display: flex;
+        background: rgba(0,0,0,0.06);
+        border-radius: 8px;
+        padding: 2px;
+        gap: 2px;
+      }
+      .segmented span {
+        font-size: 10px;
+        font-weight: 500;
+        padding: 3px 8px;
+        border-radius: 6px;
+        color: var(--text-secondary);
+      }
+      .segmented span.active { background: #fff; color: var(--text); box-shadow: 0 1px 2px rgba(0,0,0,0.12); }
+
+      .stat-row { display: flex; gap: 12px; margin-bottom: 14px; }
+      .stat-block { flex: 1; background: rgba(0,0,0,0.03); border-radius: 12px; padding: 12px 14px; }
+      .stat-label {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        font-size: 10px;
+        font-weight: 600;
+        letter-spacing: 0.02em;
+        text-transform: uppercase;
+        color: var(--text-secondary);
+        margin-bottom: 4px;
+      }
+      .stat-label.down { color: var(--down); }
+      .stat-label.up { color: var(--up); }
+      .stat-value { font-family: var(--mono); font-size: 18px; font-weight: 600; color: var(--text); }
+
+      .sparkline { width: 100%; height: 44px; margin-bottom: 14px; display: block; }
+
+      .iface-list { border-top: 1px solid rgba(0,0,0,0.08); padding-top: 10px; display: flex; flex-direction: column; gap: 9px; }
+      .iface-row { display: flex; align-items: center; justify-content: space-between; font-size: 12px; }
+      .iface-name { display: flex; align-items: center; gap: 7px; color: var(--text); font-weight: 500; }
+      .iface-dot { width: 6px; height: 6px; border-radius: 50%; }
+      .iface-dot.on { background: var(--green); }
+      .iface-dot.off { background: #c7c7cc; }
+      .iface-rate { font-family: var(--mono); color: var(--text-secondary); }
+
+      /* SECTIONS */
+      .section { padding: 88px 0; }
+      .section-alt { background: var(--bg-alt); }
+      .section-head { text-align: center; max-width: 620px; margin: 0 auto 56px; }
+      .eyebrow {
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--down);
+        margin-bottom: 10px;
+      }
+      .section-title {
+        font-size: clamp(30px, 4vw, 44px);
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        line-height: 1.1;
+        color: var(--text);
+        margin-bottom: 14px;
+      }
+      .section-desc {
+        font-size: 18px;
+        line-height: 1.5;
+        color: var(--text-secondary);
+      }
+
+      /* FEATURE CARDS */
+      .features-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+      }
+      .feature-card {
+        background: #fff;
+        border-radius: var(--radius-lg);
+        padding: 32px;
+        box-shadow: var(--shadow-card);
+      }
+      .feature-icon {
+        width: 48px;
+        height: 48px;
+        border-radius: 13px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 20px;
+      }
+      .feature-icon svg { width: 24px; height: 24px; }
+      .feature-icon.c-down { background: linear-gradient(160deg, #4fd0e8, var(--down)); }
+      .feature-icon.c-blue { background: linear-gradient(160deg, #4da3ff, var(--blue)); }
+      .feature-icon.c-green { background: linear-gradient(160deg, #5cd679, var(--green)); }
+      .feature-icon.c-up { background: linear-gradient(160deg, #ffb340, var(--up)); }
+      .feature-name {
+        font-size: 19px;
+        font-weight: 600;
+        letter-spacing: -0.01em;
+        color: var(--text);
+        margin-bottom: 8px;
+      }
+      .feature-desc {
+        font-size: 15px;
+        line-height: 1.55;
+        color: var(--text-secondary);
+      }
+
+      /* PRIVACY - DARK PANEL */
+      .privacy-panel {
+        background: var(--bg-dark);
+        border-radius: var(--radius-lg);
+        padding: 72px 48px;
+        text-align: center;
+        color: #fff;
+      }
+      .privacy-icon {
+        width: 56px;
+        height: 56px;
+        border-radius: 16px;
+        background: rgba(255,255,255,0.1);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 24px;
+      }
+      .privacy-icon svg { width: 26px; height: 26px; }
+      .privacy-title {
+        font-size: clamp(26px, 3.6vw, 38px);
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        line-height: 1.15;
+        margin-bottom: 16px;
+      }
+      .privacy-body {
+        font-size: 17px;
+        line-height: 1.6;
+        color: rgba(255,255,255,0.62);
+        max-width: 560px;
+        margin: 0 auto;
+      }
+
+      /* FOOTER */
+      footer {
+        background: var(--bg-alt);
+        border-top: 1px solid var(--hairline);
+        padding: 20px 0;
+      }
+      .footer-inner {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+      .footer-copy { font-size: 12px; color: var(--text-secondary); }
+      .footer-links { display: flex; gap: 18px; }
+      .footer-link { font-size: 12px; color: var(--text-secondary); text-decoration: none; }
+      .footer-link:hover { text-decoration: underline; }
+
+      @media (max-width: 720px) {
+        .features-grid { grid-template-columns: 1fr; }
+        .nav-links { gap: 16px; }
+        .privacy-panel { padding: 56px 24px; }
+        .stat-row { flex-direction: column; }
+        .mock-body { justify-content: center; padding: 32px 20px 40px; }
+        .popover { width: 100%; }
+        .popover::before { right: 50%; margin-right: -7px; }
+      }
+
+      @media (max-width: 560px) {
+        .wordmark { font-size: 12px; }
+        .nav-link { display: none; }
+        .nav-links { gap: 12px; }
+      }
+    </style>
+  </head>
+  <body>
+
+    <nav>
+      <div class="container">
+        <div class="nav-inner">
+          <a href="/" class="wordmark">
+            <span class="mark"><img src="/icon.png" alt="" width="22" height="22" /></span>
+            Network Traffic Monitor
+          </a>
+          <div class="nav-links">
+            <a href="#features" class="nav-link">Features</a>
+            <a href="/support" class="nav-link">Support</a>
+            <a href="#" class="nav-cta">Get the App</a>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <section class="hero">
+      <div class="container">
+        <p class="hero-kicker">Network Traffic Monitor for Mac</p>
+        <h1 class="hero-title">Your network,<br>right in your menu bar.</h1>
+        <p class="hero-desc">Live download and upload speed, a per-interface breakdown, and a compact history graph — always one click away, never in your way.</p>
+        <div class="hero-cta-row">
+          <a href="#" class="btn-primary">Download on the Mac App Store</a>
+          <a href="/support" class="link-arrow">Support ›</a>
+        </div>
+      </div>
+
+      <div class="mock-wrap">
+        <div class="mock-frame">
+          <div class="mock-menubar">
+            <div class="mock-menubar-left">
+              <span>Finder</span><span>File</span><span>Edit</span><span>View</span><span>Window</span>
+            </div>
+            <div class="mock-menubar-right">
+              <span class="mock-netpulse-pill">
+                <span class="mark"><img src="/icon.png" alt="" width="15" height="15" /></span>
+                <span class="mock-rate down">↓2.4</span><span class="mock-rate up">↑0.3</span>
+              </span>
+              <span class="mock-icon-glyph">
+                <svg viewBox="0 0 24 24" fill="none"><path d="M2 8.5C7.5 3 16.5 3 22 8.5M6 12.3C9.7 8.8 14.3 8.8 18 12.3M10 16C11.2 14.9 12.8 14.9 14 16" stroke="black" stroke-width="1.6" stroke-linecap="round"/><circle cx="12" cy="19" r="1.1" fill="black"/></svg>
+              </span>
+              <span class="mock-icon-glyph">
+                <svg viewBox="0 0 24 24" fill="none"><rect x="2" y="8" width="17" height="8" rx="2" stroke="black" stroke-width="1.6"/><rect x="4" y="10" width="10" height="4" fill="black"/><path d="M21 10.5v3" stroke="black" stroke-width="1.6" stroke-linecap="round"/></svg>
+              </span>
+            </div>
+          </div>
+          <div class="mock-body">
+            <div class="popover">
+              <div class="popover-header">
+                <span class="popover-title">Network Traffic Monitor</span>
+                <div class="segmented">
+                  <span class="active">123</span><span>⌇⌇⌇</span><span>Both</span>
+                </div>
+              </div>
+              <div class="stat-row">
+                <div class="stat-block">
+                  <div class="stat-label down">↓ Download</div>
+                  <div class="stat-value">2.4 MB/s</div>
+                </div>
+                <div class="stat-block">
+                  <div class="stat-label up">↑ Upload</div>
+                  <div class="stat-value">340 KB/s</div>
+                </div>
+              </div>
+              <svg class="sparkline" viewBox="0 0 280 44" preserveAspectRatio="none">
+                <defs>
+                  <linearGradient id="sg" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#12a4c0" stop-opacity="0.35"/>
+                    <stop offset="100%" stop-color="#12a4c0" stop-opacity="0"/>
+                  </linearGradient>
+                </defs>
+                <path d="M0,30 L20,26 L40,32 L60,18 L80,24 L100,12 L120,20 L140,10 L160,22 L180,14 L200,26 L220,16 L240,28 L260,20 L280,24 L280,44 L0,44 Z" fill="url(#sg)"/>
+                <path d="M0,30 L20,26 L40,32 L60,18 L80,24 L100,12 L120,20 L140,10 L160,22 L180,14 L200,26 L220,16 L240,28 L260,20 L280,24" fill="none" stroke="#12a4c0" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <div class="iface-list">
+                <div class="iface-row">
+                  <span class="iface-name"><span class="iface-dot on"></span>Wi-Fi</span>
+                  <span class="iface-rate">↓2.1 MB/s ↑280 KB/s</span>
+                </div>
+                <div class="iface-row">
+                  <span class="iface-name"><span class="iface-dot off"></span>Ethernet</span>
+                  <span class="iface-rate">Not connected</span>
+                </div>
+                <div class="iface-row">
+                  <span class="iface-name"><span class="iface-dot on"></span>VPN</span>
+                  <span class="iface-rate">↓300 KB/s ↑60 KB/s</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="features">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">What It Does</p>
+          <h2 class="section-title">Simple, glanceable,<br>always up to date.</h2>
+          <p class="section-desc">Four things Network Traffic Monitor does well, and nothing it doesn't need to.</p>
+        </div>
+        <div class="features-grid">
+          <div class="feature-card">
+            <div class="feature-icon c-down"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="14" rx="3" stroke="white" stroke-width="2"/><path d="M3 9h18" stroke="white" stroke-width="2"/></svg></div>
+            <h3 class="feature-name">Lives in the Menu Bar</h3>
+            <p class="feature-desc">No Dock icon, no window to manage. Network Traffic Monitor samples your network throughput once a second and stays quietly out of the way.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon c-blue"><svg viewBox="0 0 24 24" fill="none"><circle cx="6" cy="6" r="2.6" stroke="white" stroke-width="2"/><circle cx="18" cy="6" r="2.6" stroke="white" stroke-width="2"/><circle cx="12" cy="18" r="2.6" stroke="white" stroke-width="2"/><path d="M8.2 7.4L10 15.5M15.8 7.4L14 15.5M8.6 6H15.4" stroke="white" stroke-width="1.8" stroke-linecap="round"/></svg></div>
+            <h3 class="feature-name">Per-Interface Breakdown</h3>
+            <p class="feature-desc">See Wi-Fi, Ethernet, and VPN traffic broken out separately in the popover, alongside a compact chart of recent activity.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon c-green"><svg viewBox="0 0 24 24" fill="none"><rect x="4" y="12" width="4" height="8" rx="1" fill="white"/><rect x="10" y="7" width="4" height="13" rx="1" fill="white"/><rect x="16" y="3" width="4" height="17" rx="1" fill="white"/></svg></div>
+            <h3 class="feature-name">Numbers, Graph, or Both</h3>
+            <p class="feature-desc">Choose how the menu bar itself displays your speed — numeric rates, a small graph, or both at once — right from Settings.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon c-up"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="8" width="18" height="8" rx="4" stroke="white" stroke-width="2"/><circle cx="16" cy="12" r="2.6" fill="white"/></svg></div>
+            <h3 class="feature-name">Bytes, Bits &amp; Login</h3>
+            <p class="feature-desc">Switch between bytes and bits per second, and turn on Launch at Login so Network Traffic Monitor is already running when you need it.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="container">
+        <div class="privacy-panel">
+          <div class="privacy-icon"><svg viewBox="0 0 24 24" fill="none"><rect x="5" y="11" width="14" height="10" rx="2" stroke="white" stroke-width="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4" stroke="white" stroke-width="2"/></svg></div>
+          <h2 class="privacy-title">Reads counters.<br>Not your traffic.</h2>
+          <p class="privacy-body">Network Traffic Monitor reads the byte counters macOS already maintains for each network interface — it never inspects packet contents, never sees which apps or sites you're using, and needs no special privacy permission or administrator access. It runs inside the standard App Sandbox, and nothing it reads ever leaves your Mac.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="container">
+        <div class="footer-inner">
+          <span class="footer-copy">Copyright © 2026 Network Traffic Monitor. All rights reserved.</span>
+          <div class="footer-links">
+            <a href="/support" class="footer-link">Support</a>
+            <a href="mailto:adegoketemitope1909@gmail.com" class="footer-link">Contact</a>
+            <a href="https://buymeacoffee.com/devtemitope" class="footer-link" target="_blank" rel="noopener">Buy Me a Coffee</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+  </body>
+</html>
