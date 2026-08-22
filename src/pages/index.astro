@@ -209,128 +209,23 @@ const url = "https://networktrafficmonitor.temitope.dev";
       }
       .link-arrow:hover { text-decoration: underline; }
 
-      /* MAC MOCKUP */
-      .mock-wrap {
-        max-width: 760px;
-        margin: 0 auto 0;
+      /* HERO SCREENSHOT */
+      .hero-shot-wrap {
+        max-width: 980px;
+        margin: 0 auto;
         padding: 0 24px 100px;
       }
-      .mock-frame {
-        border-radius: 20px;
+      .hero-shot-frame {
+        border-radius: 16px;
         overflow: hidden;
         box-shadow: var(--shadow-float);
-        background: linear-gradient(160deg, #6dd5f0 0%, #7c8ff0 45%, #b06ae0 100%);
+        line-height: 0;
       }
-      .mock-menubar {
-        height: 30px;
-        background: rgba(246,246,248,0.75);
-        backdrop-filter: blur(20px);
-        -webkit-backdrop-filter: blur(20px);
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        padding: 0 12px;
-        border-bottom: 1px solid rgba(0,0,0,0.06);
-        font-size: 12px;
-        color: rgba(0,0,0,0.7);
+      .hero-shot-frame img {
+        width: 100%;
+        height: auto;
+        display: block;
       }
-      .mock-menubar-left { display: flex; align-items: center; gap: 14px; opacity: 0.45; font-weight: 500; }
-      .mock-menubar-right { display: flex; align-items: center; gap: 12px; }
-      .mock-icon-glyph { opacity: 0.55; display: flex; align-items: center; }
-      .mock-icon-glyph svg { width: 15px; height: 15px; }
-      .mock-netpulse-pill {
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
-        background: rgba(0,0,0,0.08);
-        border-radius: 6px;
-        padding: 3px 8px 3px 6px;
-        font-family: var(--mono);
-        font-size: 11px;
-        font-weight: 600;
-        color: var(--text);
-      }
-      .mock-netpulse-pill .mark { width: 15px; height: 15px; border-radius: 22%; }
-      .mock-rate.down { color: var(--down); }
-      .mock-rate.up { color: var(--up); }
-
-      .mock-body {
-        padding: 44px 28px 56px;
-        display: flex;
-        justify-content: flex-end;
-      }
-      .popover {
-        width: min(320px, 100%);
-        background: rgba(255,255,255,0.92);
-        backdrop-filter: blur(24px);
-        -webkit-backdrop-filter: blur(24px);
-        border-radius: 16px;
-        box-shadow: 0 24px 48px rgba(0,0,0,0.28);
-        padding: 18px;
-        position: relative;
-      }
-      .popover::before {
-        content: '';
-        position: absolute;
-        top: -7px;
-        right: 34px;
-        width: 14px;
-        height: 14px;
-        background: rgba(255,255,255,0.92);
-        transform: rotate(45deg);
-        border-radius: 3px;
-      }
-      .popover-header {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 10px;
-        flex-wrap: wrap;
-        margin-bottom: 16px;
-      }
-      .popover-title { font-size: 12.5px; font-weight: 600; }
-      .segmented {
-        display: flex;
-        background: rgba(0,0,0,0.06);
-        border-radius: 8px;
-        padding: 2px;
-        gap: 2px;
-      }
-      .segmented span {
-        font-size: 10px;
-        font-weight: 500;
-        padding: 3px 8px;
-        border-radius: 6px;
-        color: var(--text-secondary);
-      }
-      .segmented span.active { background: #fff; color: var(--text); box-shadow: 0 1px 2px rgba(0,0,0,0.12); }
-
-      .stat-row { display: flex; gap: 12px; margin-bottom: 14px; }
-      .stat-block { flex: 1; background: rgba(0,0,0,0.03); border-radius: 12px; padding: 12px 14px; }
-      .stat-label {
-        display: flex;
-        align-items: center;
-        gap: 4px;
-        font-size: 10px;
-        font-weight: 600;
-        letter-spacing: 0.02em;
-        text-transform: uppercase;
-        color: var(--text-secondary);
-        margin-bottom: 4px;
-      }
-      .stat-label.down { color: var(--down); }
-      .stat-label.up { color: var(--up); }
-      .stat-value { font-family: var(--mono); font-size: 18px; font-weight: 600; color: var(--text); }
-
-      .sparkline { width: 100%; height: 44px; margin-bottom: 14px; display: block; }
-
-      .iface-list { border-top: 1px solid rgba(0,0,0,0.08); padding-top: 10px; display: flex; flex-direction: column; gap: 9px; }
-      .iface-row { display: flex; align-items: center; justify-content: space-between; font-size: 12px; }
-      .iface-name { display: flex; align-items: center; gap: 7px; color: var(--text); font-weight: 500; }
-      .iface-dot { width: 6px; height: 6px; border-radius: 50%; }
-      .iface-dot.on { background: var(--green); }
-      .iface-dot.off { background: #c7c7cc; }
-      .iface-rate { font-family: var(--mono); color: var(--text-secondary); }
 
       /* SECTIONS */
       .section { padding: 88px 0; }
@@ -451,10 +346,7 @@ const url = "https://networktrafficmonitor.temitope.dev";
         .features-grid { grid-template-columns: 1fr; }
         .nav-links { gap: 16px; }
         .privacy-panel { padding: 56px 24px; }
-        .stat-row { flex-direction: column; }
-        .mock-body { justify-content: center; padding: 32px 20px 40px; }
-        .popover { width: 100%; }
-        .popover::before { right: 50%; margin-right: -7px; }
+        .hero-shot-wrap { padding: 0 16px 64px; }
       }
 
       @media (max-width: 560px) {
@@ -493,69 +385,9 @@ const url = "https://networktrafficmonitor.temitope.dev";
         </div>
       </div>
 
-      <div class="mock-wrap">
-        <div class="mock-frame">
-          <div class="mock-menubar">
-            <div class="mock-menubar-left">
-              <span>Finder</span><span>File</span><span>Edit</span><span>View</span><span>Window</span>
-            </div>
-            <div class="mock-menubar-right">
-              <span class="mock-netpulse-pill">
-                <span class="mark"><img src="/icon.png" alt="" width="15" height="15" /></span>
-                <span class="mock-rate down">↓2.4</span><span class="mock-rate up">↑0.3</span>
-              </span>
-              <span class="mock-icon-glyph">
-                <svg viewBox="0 0 24 24" fill="none"><path d="M2 8.5C7.5 3 16.5 3 22 8.5M6 12.3C9.7 8.8 14.3 8.8 18 12.3M10 16C11.2 14.9 12.8 14.9 14 16" stroke="black" stroke-width="1.6" stroke-linecap="round"/><circle cx="12" cy="19" r="1.1" fill="black"/></svg>
-              </span>
-              <span class="mock-icon-glyph">
-                <svg viewBox="0 0 24 24" fill="none"><rect x="2" y="8" width="17" height="8" rx="2" stroke="black" stroke-width="1.6"/><rect x="4" y="10" width="10" height="4" fill="black"/><path d="M21 10.5v3" stroke="black" stroke-width="1.6" stroke-linecap="round"/></svg>
-              </span>
-            </div>
-          </div>
-          <div class="mock-body">
-            <div class="popover">
-              <div class="popover-header">
-                <span class="popover-title">Network Traffic Monitor</span>
-                <div class="segmented">
-                  <span class="active">123</span><span>⌇⌇⌇</span><span>Both</span>
-                </div>
-              </div>
-              <div class="stat-row">
-                <div class="stat-block">
-                  <div class="stat-label down">↓ Download</div>
-                  <div class="stat-value">2.4 MB/s</div>
-                </div>
-                <div class="stat-block">
-                  <div class="stat-label up">↑ Upload</div>
-                  <div class="stat-value">340 KB/s</div>
-                </div>
-              </div>
-              <svg class="sparkline" viewBox="0 0 280 44" preserveAspectRatio="none">
-                <defs>
-                  <linearGradient id="sg" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stop-color="#12a4c0" stop-opacity="0.35"/>
-                    <stop offset="100%" stop-color="#12a4c0" stop-opacity="0"/>
-                  </linearGradient>
-                </defs>
-                <path d="M0,30 L20,26 L40,32 L60,18 L80,24 L100,12 L120,20 L140,10 L160,22 L180,14 L200,26 L220,16 L240,28 L260,20 L280,24 L280,44 L0,44 Z" fill="url(#sg)"/>
-                <path d="M0,30 L20,26 L40,32 L60,18 L80,24 L100,12 L120,20 L140,10 L160,22 L180,14 L200,26 L220,16 L240,28 L260,20 L280,24" fill="none" stroke="#12a4c0" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-              <div class="iface-list">
-                <div class="iface-row">
-                  <span class="iface-name"><span class="iface-dot on"></span>Wi-Fi</span>
-                  <span class="iface-rate">↓2.1 MB/s ↑280 KB/s</span>
-                </div>
-                <div class="iface-row">
-                  <span class="iface-name"><span class="iface-dot off"></span>Ethernet</span>
-                  <span class="iface-rate">Not connected</span>
-                </div>
-                <div class="iface-row">
-                  <span class="iface-name"><span class="iface-dot on"></span>VPN</span>
-                  <span class="iface-rate">↓300 KB/s ↑60 KB/s</span>
-                </div>
-              </div>
-            </div>
-          </div>
+      <div class="hero-shot-wrap">
+        <div class="hero-shot-frame">
+          <img src="/hero.png" alt="Network Traffic Monitor's menu bar popover showing live download and upload speed, a history chart, and per-interface breakdown" width="1600" height="1120" />
         </div>
       </div>
     </section>
@@ -608,6 +440,7 @@ const url = "https://networktrafficmonitor.temitope.dev";
           <span class="footer-copy">Copyright © 2026 Network Traffic Monitor. All rights reserved.</span>
           <div class="footer-links">
             <a href="/support" class="footer-link">Support</a>
+            <a href="/privacy" class="footer-link">Privacy</a>
             <a href="mailto:adegoketemitope1909@gmail.com" class="footer-link">Contact</a>
             <a href="https://buymeacoffee.com/devtemitope" class="footer-link" target="_blank" rel="noopener">Buy Me a Coffee</a>
           </div>

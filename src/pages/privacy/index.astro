@@ -1,0 +1,245 @@
+---
+const title = "Privacy Policy — Network Traffic Monitor";
+const description = "Network Traffic Monitor's privacy policy. The app runs entirely on your Mac, collects no personal data, and sends nothing off your device.";
+const url = "https://networktrafficmonitor.temitope.dev/privacy";
+const lastUpdated = "August 22, 2026";
+
+const sections = [
+  {
+    heading: "The short version",
+    body: "Network Traffic Monitor runs entirely on your Mac. It doesn't collect, store, or transmit any personal data, doesn't require an account, and doesn't talk to any server — ours or anyone else's. Everything below explains exactly why."
+  },
+  {
+    heading: "What the app reads",
+    body: "To show download and upload speed, Network Traffic Monitor reads the byte counters macOS already maintains for each network interface (Wi-Fi, Ethernet, VPN, and similar). It does not inspect packet contents, does not see which apps or websites are generating traffic, and cannot attribute usage to a specific app or process — the counters it reads are aggregate, per-interface totals only."
+  },
+  {
+    heading: "What the app stores",
+    body: "Recent speed history used to draw the popover's chart is kept in memory only and is cleared when the app quits. Your chosen Settings — display unit, menu bar style, update interval, and whether Launch at Login is on — are saved locally using standard macOS preferences (UserDefaults) and, if you enable Launch at Login, a login-item registration through macOS's SMAppService. None of this ever leaves your Mac."
+  },
+  {
+    heading: "What the app does not do",
+    body: "Network Traffic Monitor has no accounts, no sign-in, no analytics, no advertising, no crash-reporting service, and no third-party SDKs of any kind. It makes no network requests of its own — it only reads statistics macOS already tracks locally."
+  },
+  {
+    heading: "Permissions",
+    body: "The app runs inside the standard macOS App Sandbox. Reading interface byte counters doesn't require administrator access, packet-capture permission, or any special privacy prompt — you won't be asked to grant it anything beyond the normal sandbox entitlement."
+  },
+  {
+    heading: "Children's privacy",
+    body: "Network Traffic Monitor is a general-purpose utility not directed at children, and it does not knowingly collect information from anyone, regardless of age — because it does not collect information at all."
+  },
+  {
+    heading: "Changes to this policy",
+    body: "If this policy ever changes — for example, if a future version adds a feature that touches data differently — this page will be updated and the date above will change accordingly."
+  },
+  {
+    heading: "Contact",
+    body: "Questions about this policy or how the app works can go to adegoketemitope1909@gmail.com."
+  }
+];
+---
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={url} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={url} />
+    <meta property="og:type" content="website" />
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#f5f5f7" />
+    <link rel="icon" type="image/png" href="/favicon-32.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <style>
+      *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+      :root {
+        --bg: #ffffff;
+        --bg-alt: #f5f5f7;
+        --text: #1d1d1f;
+        --text-secondary: #6e6e73;
+        --hairline: rgba(0,0,0,0.08);
+        --blue: #0071e3;
+        --down: #12a4c0;
+        --up: #ff9500;
+        --font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif;
+        --max: 720px;
+      }
+
+      html { background: var(--bg); -webkit-font-smoothing: antialiased; }
+      body {
+        font-family: var(--font);
+        background: var(--bg);
+        color: var(--text);
+        min-height: 100vh;
+      }
+
+      .container { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+      a { color: inherit; }
+
+      /* NAV */
+      nav {
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        background: rgba(255,255,255,0.8);
+        backdrop-filter: saturate(180%) blur(20px);
+        -webkit-backdrop-filter: saturate(180%) blur(20px);
+        border-bottom: 1px solid var(--hairline);
+      }
+      .nav-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        height: 48px;
+      }
+      .wordmark {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 13px;
+        font-weight: 600;
+        letter-spacing: -0.01em;
+        text-decoration: none;
+        color: var(--text);
+        white-space: nowrap;
+      }
+      .mark {
+        width: 22px;
+        height: 22px;
+        border-radius: 22%;
+        overflow: hidden;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+      .mark img { width: 100%; height: 100%; object-fit: cover; display: block; }
+      .nav-back {
+        font-size: 13px;
+        font-weight: 400;
+        color: var(--blue);
+        text-decoration: none;
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        white-space: nowrap;
+      }
+      .nav-back:hover { text-decoration: underline; }
+
+      /* HEADER */
+      .page-header { padding: 72px 0 8px; text-align: center; }
+      .eyebrow { font-size: 13px; font-weight: 600; color: var(--down); margin-bottom: 10px; }
+      .page-title {
+        font-size: clamp(34px, 5vw, 52px);
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        line-height: 1.08;
+        color: var(--text);
+        margin-bottom: 14px;
+      }
+      .page-subtitle {
+        font-size: 15px;
+        color: var(--text-secondary);
+      }
+
+      .content { padding: 56px 0 96px; }
+
+      .policy-section {
+        padding: 28px 0;
+        border-bottom: 1px solid var(--hairline);
+      }
+      .policy-section:last-child { border-bottom: none; }
+      .policy-heading {
+        font-size: 19px;
+        font-weight: 600;
+        letter-spacing: -0.01em;
+        color: var(--text);
+        margin-bottom: 10px;
+      }
+      .policy-body {
+        font-size: 16px;
+        line-height: 1.7;
+        color: var(--text-secondary);
+      }
+      .policy-body a { color: var(--blue); text-decoration: none; }
+      .policy-body a:hover { text-decoration: underline; }
+
+      /* FOOTER */
+      footer {
+        background: var(--bg-alt);
+        border-top: 1px solid var(--hairline);
+        padding: 20px 0;
+      }
+      .footer-inner {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+      .footer-copy { font-size: 12px; color: var(--text-secondary); }
+      .footer-links { display: flex; gap: 18px; flex-wrap: wrap; }
+      .footer-link { font-size: 12px; color: var(--text-secondary); text-decoration: none; }
+      .footer-link:hover { text-decoration: underline; }
+
+      @media (max-width: 400px) {
+        .wordmark { font-size: 12px; }
+        .nav-back { font-size: 12px; }
+      }
+    </style>
+  </head>
+  <body>
+
+    <nav>
+      <div class="container">
+        <div class="nav-inner">
+          <a href="/" class="wordmark">
+            <span class="mark"><img src="/icon.png" alt="" width="22" height="22" /></span>
+            Network Traffic Monitor
+          </a>
+          <a href="/" class="nav-back">← Back to Home</a>
+        </div>
+      </div>
+    </nav>
+
+    <div class="page-header">
+      <div class="container">
+        <p class="eyebrow">Legal</p>
+        <h1 class="page-title">Privacy Policy</h1>
+        <p class="page-subtitle">Last updated {lastUpdated}</p>
+      </div>
+    </div>
+
+    <div class="content">
+      <div class="container">
+        {sections.map((s) => (
+          <div class="policy-section">
+            <h2 class="policy-heading">{s.heading}</h2>
+            <p class="policy-body">{s.body}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <footer>
+      <div class="container">
+        <div class="footer-inner">
+          <span class="footer-copy">Copyright © 2026 Network Traffic Monitor. All rights reserved.</span>
+          <div class="footer-links">
+            <a href="/support" class="footer-link">Support</a>
+            <a href="/privacy" class="footer-link">Privacy</a>
+            <a href="mailto:adegoketemitope1909@gmail.com" class="footer-link">Contact</a>
+            <a href="https://buymeacoffee.com/devtemitope" class="footer-link" target="_blank" rel="noopener">Buy Me a Coffee</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+  </body>
+</html>
