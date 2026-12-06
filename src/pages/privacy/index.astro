@@ -1,43 +1,47 @@
 ---
 const title = "Privacy Policy — Network Traffic Monitor";
-const description = "Network Traffic Monitor's privacy policy. The app runs entirely on your Mac, collects no personal data, and sends nothing off your device.";
+const description = "Network Traffic Monitor's privacy policy. The app runs on your Mac, collects nothing for us, and contacts no server unless you connect your own.";
 const url = "https://networktrafficmonitor.temitope.dev/privacy";
-const lastUpdated = "August 22, 2026";
+const lastUpdated = "December 6, 2026";
 
 const sections = [
   {
     heading: "The short version",
-    body: "Network Traffic Monitor runs entirely on your Mac. It doesn't collect, store, or transmit any personal data, doesn't require an account, and doesn't talk to any server — ours or anyone else's. Everything below explains exactly why."
+    body: "Network Traffic Monitor runs on your Mac. It has no accounts, collects nothing for us, and contacts no server unless you set up your own model server for the Ask feature. It counts how much data moves; it never reads what that data contains."
   },
   {
     heading: "What the app reads",
-    body: "To show download and upload speed, Network Traffic Monitor reads the byte counters macOS already maintains for each network interface (Wi-Fi, Ethernet, VPN, and similar). It does not inspect packet contents, does not see which apps or websites are generating traffic, and cannot attribute usage to a specific app or process — the counters it reads are aggregate, per-interface totals only."
+    body: "To show download and upload speed, the app reads the byte counters macOS already keeps for each network interface (Wi-Fi, Ethernet, VPN, and similar). If you turn on app tracking, a system extension that is part of the app also counts how many bytes each app sends and receives. In both cases only byte counts are read. The app does not read the contents of your traffic and does not record which websites, servers, or addresses your apps connect to."
   },
   {
     heading: "What the app stores",
-    body: "Recent speed history used to draw the popover's chart is kept in memory only and is cleared when the app quits. Your chosen Settings — display unit, menu bar style, update interval, and whether Launch at Login is on — are saved locally using standard macOS preferences (UserDefaults) and, if you enable Launch at Login, a login-item registration through macOS's SMAppService. None of this ever leaves your Mac."
+    body: "Hourly download and upload totals are saved on your Mac for up to 366 days, so the app can show usage by day, week, and month. With app tracking on, each app's daily totals are saved the same way, for up to 366 days; you can erase them at any time with Clear All App History. The live speed chart is kept in memory only. Your settings are saved in standard macOS preferences, and Launch at Login is a login-item registration with macOS. If you enter an API key for your own model server, it is stored in your Mac's keychain. All of this stays on your Mac."
+  },
+  {
+    heading: "The Ask feature",
+    body: "Ask answers questions about your usage. By default it uses Apple's on-device model, which runs on your Mac, so nothing is sent anywhere. The model is given only finished figures: usage totals, current speeds, and app names. If you choose to connect your own model server in Settings, your question and those same figures are sent to the server you entered, along with your API key if you added one. A server that is not on your Mac must use an encrypted (https) connection, and the app shows which server will receive the data before you use it."
   },
   {
     heading: "What the app does not do",
-    body: "Network Traffic Monitor has no accounts, no sign-in, no analytics, no advertising, no crash-reporting service, and no third-party SDKs of any kind. It makes no network requests of its own — it only reads statistics macOS already tracks locally."
+    body: "Network Traffic Monitor has no accounts, no sign-in, no analytics, no advertising, no crash-reporting service, and no third-party SDKs. It makes no network requests of its own unless you have connected your own model server for Ask, and then only when you ask a question."
   },
   {
     heading: "Permissions",
-    body: "The app runs inside the standard macOS App Sandbox. Reading interface byte counters doesn't require administrator access, packet-capture permission, or any special privacy prompt — you won't be asked to grant it anything beyond the normal sandbox entitlement."
+    body: "The app runs inside the standard macOS App Sandbox. Showing speed and usage history needs no special permission. App tracking is optional: when you turn it on, macOS asks you once to allow the app's system extension in System Settings, and you can turn it off again in the app at any time. The app is also allowed to make outgoing connections, which is used only to reach a model server you have set up."
   },
   {
     heading: "Children's privacy",
-    body: "Network Traffic Monitor is a general-purpose utility not directed at children, and it does not knowingly collect information from anyone, regardless of age — because it does not collect information at all."
+    body: "Network Traffic Monitor is a general-purpose utility not directed at children, and it does not knowingly collect information from anyone, regardless of age. Nothing the app records is sent to us."
   },
   {
     heading: "Changes to this policy",
-    body: "If this policy ever changes — for example, if a future version adds a feature that touches data differently — this page will be updated and the date above will change accordingly."
+    body: "If this policy changes, this page will be updated and the date above will change with it."
   },
   {
     heading: "Contact",
     body: "Questions about this policy or how the app works can go to adegoketemitope1909@gmail.com."
   }
-];
+]
 ---
 <!DOCTYPE html>
 <html lang="en">

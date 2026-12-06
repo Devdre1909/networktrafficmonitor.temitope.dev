@@ -10,7 +10,15 @@ const faqs = [
   },
   {
     q: "Can Network Traffic Monitor show me which app is using my bandwidth?",
-    a: "Not currently. Network Traffic Monitor reads the network counters macOS maintains per interface (Wi-Fi, Ethernet, VPN), not per app or process. Per-app attribution needs different system permissions and is something we're evaluating for a future version."
+    a: "Yes. Open Network Monitor from the menu bar popover, go to Apps, and choose Enable App Tracking. macOS asks you once to allow the app's extension in System Settings. After that, Apps shows what each app is using right now and today, and Usage History lists each app's usage for a day, week, or month. Only totals are counted; what your apps send and receive is never read."
+  },
+  {
+    q: "How far back does usage history go?",
+    a: "Up to a year. Download and upload totals are saved on your Mac by the hour, and Usage History shows them by day, week, or month. Usage by app is recorded only while app tracking is on, so it starts on the day you enabled it."
+  },
+  {
+    q: "What is Ask, and where do my questions go?",
+    a: "Ask answers questions such as \"How much data did I use today?\" using your own usage figures. By default it uses Apple's on-device model, so nothing leaves your Mac; this needs macOS 26 or later on a Mac that supports Apple Intelligence, with Apple Intelligence turned on. In Settings you can connect your own model server instead. In that case your question, usage totals, and app names are sent to the server you entered."
   },
   {
     q: "Why did my speed reading briefly show zero?",
@@ -18,11 +26,11 @@ const faqs = [
   },
   {
     q: "Does Network Traffic Monitor need any special permissions?",
-    a: "No. It only reads the byte counters macOS already tracks for each network interface, so it doesn't require administrator access, packet-capture permission, or any special privacy prompt. It runs inside the standard App Sandbox."
+    a: "Not for speed and usage history: those come from byte counters macOS already keeps, and the app runs inside the standard App Sandbox. Only the optional app tracking needs your approval, once, in System Settings."
   },
   {
     q: "How do I switch between bytes and bits, or change how the menu bar looks?",
-    a: "Open Network Traffic Monitor's popover from the menu bar and go to Settings. From there you can switch the display unit between bytes and bits, choose whether the menu bar shows numbers, a small graph, or both, and turn on Launch at Login."
+    a: "Open the popover from the menu bar, choose Open Network Monitor, and go to Settings. From there you can switch the display unit between bytes and bits, choose whether the menu bar shows numbers, a small graph, or both, and turn on Launch at Login."
   },
   {
     q: "How do I turn on Launch at Login?",
@@ -30,7 +38,7 @@ const faqs = [
   },
   {
     q: "How do I uninstall Network Traffic Monitor?",
-    a: "Quit the app from its menu bar popover, then drag Network Traffic Monitor.app from your Applications folder to the Trash, same as any other Mac app. If you'd enabled Launch at Login, macOS removes that entry automatically."
+    a: "If app tracking is on, turn it off in the Apps section first. Then quit the app from its menu bar popover and drag Network Traffic Monitor.app from your Applications folder to the Trash, same as any other Mac app. If you'd enabled Launch at Login, macOS removes that entry automatically."
   }
 ];
 ---
